@@ -1,79 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>V.E. BATIMENT</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEALEM — Conseil & Ingénierie</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #f9fafb; color: #111827; line-height: 1.6; }
-    header, footer { background: #1f2937; color: white; text-align: center; padding: 30px; }
-    nav a { color: #fbbf24; margin: 0 12px; text-decoration: none; font-weight: 600; }
-    section { padding: 60px 20px; max-width: 1200px; margin: auto; text-align: center; }
-    h2 { color: #1f2937; margin-bottom: 20px; font-size: 2.4em; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .gallery img { width: 100%; border-radius: 8px; }
-    .contact-form input, .contact-form textarea {
-      width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px;
+    :root{
+      --blue:#0f2d63;      /* primary */
+      --mint:#00c2a8;      /* accent  */
+      --page:#f6f9ff;      /* background */
+      --card:#ffffff;      /* cards */
+      --ink:#10141b;
     }
-    iframe { width: 100%; height: 300px; border: 0; border-radius: 8px; margin-top: 20px; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, Arial, Helvetica, sans-serif;background:var(--page);color:var(--ink)}
+    a{color:var(--blue);text-decoration:none}
+
+    header{background:linear-gradient(135deg,var(--blue),#071a3f);color:#fff;text-align:center;padding:28px 16px;border-bottom:5px solid var(--mint)}
+    header h1{margin:0;font-size:2.4rem}
+    header p{margin:6px 0 0;opacity:.95}
+
+    nav{background:#0a1424;text-align:center;padding:12px}
+    nav a{color:#fff;margin:0 14px;font-weight:700}
+    nav a:hover{color:var(--mint)}
+
+    /* HERO */
+    .hero{max-width:1100px;margin:22px auto;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;padding:0 14px}
+    .hero img{width:100%;border-radius:12px;border:4px solid var(--mint);object-fit:cover}
+    .hero .box{background:var(--card);border-left:6px solid var(--mint);border-radius:12px;padding:16px}
+
+    .section{max-width:1100px;margin:22px auto;background:var(--card);padding:22px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .section h2{margin:0 0 12px;color:var(--blue)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    ul{margin:0;padding-left:18px;line-height:1.8}
+
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .feat{background:#effdff;border:1px solid #d6f7f2;border-radius:10px;padding:12px}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+    .gallery img{width:100%;border-radius:10px;border:2px solid var(--mint);object-fit:cover;aspect-ratio:4/3}
+
+    .cta{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--mint);color:#002b27;padding:12px 16px;border-radius:10px;font-weight:800}
+    .btn.secondary{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+
+    footer{background:linear-gradient(135deg,#071a3f,var(--blue));color:#fff;text-align:center;padding:18px;margin-top:26px;border-top:5px solid var(--mint)}
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>V.E. BATIMENT</h1>
+  <header>
+    <h1>DEALEM</h1>
+    <p>Conseil en management, scientifique & technique — Mérignac (Nouvelle-Aquitaine)</p>
+  </header>
+
   <nav>
-    <a href="#about">Présentation</a>
+    <a href="#about">À propos</a>
     <a href="#services">Services</a>
-    <a href="#gallery">Galerie</a>
+    <a href="#galerie">Galerie</a>
     <a href="#contact">Contact</a>
-    <a href="#map">Adresse</a>
   </nav>
-</header>
 
-<section id="about">
-  <h2>Présentation</h2>
-  <p>Basée à Les Mureaux, V.E. BATIMENT est une entreprise spécialisée dans la maçonnerie générale et les gros travaux de construction. Grâce à une équipe qualifiée, nous réalisons des chantiers sur mesure en respectant les normes de qualité et de sécurité.</p>
-</section>
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://avatars.mds.yandex.net/i?id=f0ff0bb9e974ed3953ef04bda8ce3c142e5ff3b1-15156312-images-thumbs&n=13" alt="Conseil & data">
+    <div class="box">
+      <h2 style="margin:0 0 6px">Des décisions claires, portées par les données.</h2>
+      <p>DEALEM accompagne PME & ETI sur la stratégie, l’amélioration opérationnelle et les projets techniques : cadrage, data/BI, organisation, PMO.</p>
+      <div class="cta">
+        <a class="btn" href="tel:+33746346712">Appeler : +33 7 46 34 67 12</a>
+        <a class="btn secondary" href="mailto:admin@mlyexd.shop">Écrire : admin@mlyexd.shop</a>
+      </div>
+    </div>
+  </section>
 
-<section id="services">
-  <h2>Nos Services</h2>
-  <p>Gros œuvre de bâtiment, travaux de maçonnerie, fondations, rénovation structurelle, et accompagnement personnalisé pour tous vos projets de construction.</p>
-</section>
+  <!-- À PROPOS -->
+  <section id="about" class="section">
+    <h2>À propos</h2>
+    <div class="two-col">
+      <p>Nous combinons expertise **management** et **ingénierie** pour accélérer vos transformations. Méthodes agiles, indicateurs lisibles, transfert de compétences.</p>
+      <p>Adresse : <strong>11 Rue Georges Duhamel, 33700 Mérignac, France</strong>.</p>
+    </div>
+  </section>
 
-<section id="gallery">
-  <h2>Galerie</h2>
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1570126681032-3a7c41f13b0d?auto=format&fit=crop&w=800&q=80" alt="chantier 1">
-    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="chantier 2">
-    <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=800&q=80" alt="chantier 3">
-  </div>
-</section>
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <h2>Nos services</h2>
+    <div class="features">
+      <div class="feat"><strong>Stratégie & Organisation</strong><br/>Diagnostic, feuille de route, OKR, conduite du changement.</div>
+      <div class="feat"><strong>Data / Business Intelligence</strong><br/>KPI, tableaux de bord, qualité & gouvernance des données.</div>
+      <div class="feat"><strong>PMO & Delivery</strong><br/>Structuration projets, risques, planning, arbitrages.</div>
+      <div class="feat"><strong>Excellence Opérationnelle</strong><br/>Lean, process mining, optimisation coûts & délais.</div>
+    </div>
+  </section>
 
-<section id="contact">
-  <h2>Contactez-nous</h2>
-  <p>Email : contact@vebatiment.shop</p>
-  <p>Téléphone : +33 6 05 99 64 90</p>
-  <form class="contact-form">
-    <input type="text" placeholder="Nom">
-    <input type="email" placeholder="Email">
-    <textarea placeholder="Votre message"></textarea>
-    <button type="submit">Envoyer</button>
-  </form>
-</section>
+  <!-- GALERIE -->
+  <section id="galerie" class="section">
+    <h2>Galerie</h2>
+    <div class="gallery">
+      <img src="https://avatars.mds.yandex.net/i?id=7e79b2c11f0360ac4b1b6adf42ad33b684f88d05-5234178-images-thumbs&n=13" alt="Atelier équipes">
+      <img src="https://avatars.mds.yandex.net/i?id=2c00859bfc3da80e2631a3cc8bd5b9f1b1ab657b-3605663-images-thumbs&n=13" alt="Analyse de processus">
+      <img src="https://avatars.mds.yandex.net/i?id=79e9e1d498f64d9c169deacee1a98770bb20cd74-9708671-images-thumbs&n=13" alt="Restitution & KPI">
+    </div>
+  </section>
 
-<section id="map">
-  <h2>Adresse</h2>
-  <p>66 Avenue du Maréchal Foch, 78130 Les Mureaux, France</p>
-  <iframe src="https://www.google.com/maps?q=66+Avenue+du+Mar%C3%A9chal+Foch,+Les+Mureaux,+France&output=embed" allowfullscreen loading="lazy"></iframe>
-</section>
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <div class="two-col">
+      <div>
+        <p>📧 <strong>Email :</strong> <a href="mailto:admin@mlyexd.shop">admin@mlyexd.shop</a></p>
+        <p>📞 <strong>Téléphone :</strong> <a href="tel:+33746346712">+33 7 46 34 67 12</a></p>
+        <p>📍 <strong>Adresse :</strong> 11 Rue Georges Duhamel, 33700 Mérignac</p>
+      </div>
+      <div>
+        <p><em>Disponibilités</em></p>
+        <ul>
+          <li>Lun–Ven : 9h00 – 18h30</li>
+          <li>Réponse sous 24h ouvrées</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  &copy; 2025 V.E. BATIMENT — Tous droits réservés
-</footer>
+  <footer>
+    <p>&copy; 2025 DEALEM — Conseil & Ingénierie</p>
+  </footer>
 
 </body>
 </html>
